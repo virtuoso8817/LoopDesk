@@ -1,0 +1,83 @@
+<Window xmlns:ldui="clr-namespace:LoopDesk" x:Class="LoopDesk.MainWindow" Icon="/LoopDesk;component/Brand/LoopDesk.ico" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:LoopDesk"
+ Title="LoopDesk  •  Audio editor" Width="1060" Height="660" MinWidth="880" MinHeight="565"
+ Background="{DynamicResource LDShell}" Foreground="{DynamicResource LDText}" FontFamily="Segoe UI" FontSize="14"
+ WindowStartupLocation="CenterScreen" PreviewKeyDown="Shortcut" Closing="ClosingEditor"><DockPanel><ldui:StudioBar DockPanel.Dock="Top"/>
+ <Grid Margin="20,16,20,14">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,15">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button Content="Settings" Click="StartupSettingsClick" ToolTip="Choose, preview or mute the startup sound."/><Button ToolTip="Open a WAV or MP3 in the audio editor. Ctrl+O" Content="＋  Open audio" Click="OpenFile"/>
+    <Button ToolTip="Choose a microphone and record a new WAV take." Content="Record" Click="OpenStudio" Background="{DynamicResource LDPick}"/>
+    <Button ToolTip="Open the drum machine to create patterns and load samples." Content="Beats" Click="BeatStudio" Background="{DynamicResource LDButton}"/>
+    <Button ToolTip="Draw notes, play instruments and edit MIDI in the piano roll." Content="Piano" Click="PianoStudio" Background="{DynamicResource LDButton}"/>
+    <Button ToolTip="Arrange clips, adjust timing and blend tracks in Remix." Content="Remix" Click="OpenRemix" Background="{DynamicResource LDPick}"/>
+    <Button ToolTip="Save the full track or the selected range as a WAV file. Ctrl+E" x:Name="Save" Content="Export WAV" Click="Export" Background="{DynamicResource LDAccent}" Foreground="{DynamicResource LDOnAccent}" IsEnabled="False" Margin="0"/>
+   </StackPanel>
+   <TextBlock FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center">Audio editor</TextBlock>
+  </DockPanel>
+  <Border Grid.Row="1" Background="{DynamicResource LDPanel}" Padding="18" CornerRadius="16">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+     <TextBlock DockPanel.Dock="Right" x:Name="Clock" FontFamily="Consolas" FontSize="18" Foreground="{DynamicResource LDAccent}" Text="00:00:00.000  /  00:00:00.000"/>
+     <StackPanel>
+      <TextBlock x:Name="TitleText" FontSize="19" FontWeight="SemiBold" Text="No track loaded" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="Info" Margin="0,5,0,0" Foreground="{DynamicResource LDMuted}" Text="MP3 or WAV   ·   Mono or stereo"/>
+     </StackPanel>
+    </DockPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+     <TextBlock DockPanel.Dock="Right" x:Name="RangeLabel" Foreground="{DynamicResource LDDetail}" FontFamily="Consolas"/>
+     <TextBlock Foreground="{DynamicResource LDMuted}" Text="Drag edges   ·   Wheel zoom   ·   Double-click fit" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+    <Grid ClipToBounds="True">
+     <local:WaveView x:Name="Wave" Cursor="Cross"/>
+     <Rectangle x:Name="Head" Width="2" Fill="{DynamicResource LDText}" HorizontalAlignment="Left" IsHitTestVisible="False" Visibility="Hidden">
+      <Rectangle.RenderTransform><TranslateTransform x:Name="Offset"/></Rectangle.RenderTransform>
+     </Rectangle>
+     <Border IsHitTestVisible="False" Background="{DynamicResource LDCanvas}" CornerRadius="9">
+      <Border.Style>
+       <Style TargetType="Border">
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding Visibility,ElementName=Head}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </Style.Triggers>
+       </Style>
+      </Border.Style>
+      <Viewbox StretchDirection="DownOnly" Margin="12">
+       <StackPanel>
+        <Path Stroke="{DynamicResource LDAccent}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" Data="M0,17 V25 M9,11 V31 M18,16 V26 M27,4 V38 M36,10 V32 M45,17 V25 M54,0 V42 M63,8 V34 M72,15 V27 M81,7 V35 M90,13 V29 M99,17 V25"/>
+        <TextBlock HorizontalAlignment="Center" Text="Start with a sound" FontSize="22" FontWeight="SemiBold" Margin="0,12,0,5"/>
+        <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource LDMuted}" Text="Ctrl+O   Open a WAV or MP3      /      F1   Make your first loop"/>
+       </StackPanel>
+      </Viewbox>
+     </Border>
+
+    </Grid>
+   </DockPanel>
+  </Border>
+  <StackPanel Grid.Row="2" x:Name="Controls" IsEnabled="False">
+   <DockPanel Margin="0,20,0,18">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <TextBlock Text="Volume" VerticalAlignment="Center" Foreground="{DynamicResource LDMuted}"/>
+     <Slider ToolTip="Volume, 0–100%. Move right for louder playback and a louder WAV export. 100% keeps the original level. At 0% the export is silent." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Level" Minimum="0" Maximum="100" Value="80" Width="135" VerticalAlignment="Center" Margin="12,0" AutomationProperties.Name="Volume"/>
+     <TextBlock x:Name="Percent" Width="45" Text="80%" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Button ToolTip="Jump back five seconds." Content="−5 s" Click="Back"/>
+     <Button ToolTip="Play or pause the loaded audio. Space" x:Name="Toggle" Background="{DynamicResource LDAccent}" Foreground="{DynamicResource LDOnAccent}" Width="100" Content="▶  Play" Click="Play"/>
+     <Button ToolTip="Stop audio playback." Content="■  Stop" Click="Stop"/>
+     <Button ToolTip="Jump forward five seconds." Content="+5 s" Click="Forward"/>
+     <Button ToolTip="Turn continuous playback of the selected range on or off. L" x:Name="Repeat" Content="Loop off" Click="Loop" Width="105"/>
+    </StackPanel>
+   </DockPanel>
+   <StackPanel Orientation="Horizontal">
+    <Button ToolTip="Set the start of the selection at the playhead." Content="Set start" Click="MarkIn"/>
+    <Button ToolTip="Set the end of the selection at the playhead." Content="Set end" Click="MarkOut"/>
+    <Button ToolTip="Select the full track." Content="Select all" Click="All"/>
+    <CheckBox ToolTip="Save only the highlighted range when exporting WAV." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Partial" Foreground="{DynamicResource LDText}" VerticalAlignment="Center" Margin="16,0" Content="Export selection only"/>
+   </StackPanel>
+  </StackPanel>
+  <TextBlock Grid.Row="3" Margin="0,14,0,0" x:Name="Status" Text="Ready   ·   Ctrl+O to open   /   Space to play or pause   /   L to loop" Foreground="{DynamicResource LDMuted}" TextWrapping="Wrap"/>
+ </Grid>
+</DockPanel></Window>

@@ -1,0 +1,57 @@
+<Window xmlns:ldui="clr-namespace:LoopDesk" x:Class="LoopDesk.StudioWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="LoopDesk | Recording studio" Width="920" Height="740"
+ MinWidth="790" MinHeight="570" WindowStartupLocation="CenterOwner" Background="{DynamicResource LDShell}" Foreground="{DynamicResource LDText}" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="Background" Value="{DynamicResource LDField}"/><Setter Property="Foreground" Value="{DynamicResource LDText}"/>
+   <Setter Property="Padding" Value="8,6"/><Setter Property="Margin" Value="0,4,12,0"/><Setter Property="BorderBrush" Value="{DynamicResource LDLine}"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{DynamicResource LDText}"/><Setter Property="Margin" Value="0,0,24,0"/></Style>
+ </Window.Resources><DockPanel><ldui:StudioBar DockPanel.Dock="Top"/>
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="28">
+   <DockPanel Margin="0,0,0,16">
+    <TextBlock x:Name="Elapsed" DockPanel.Dock="Right" Text="00:00.0" FontFamily="Consolas" FontSize="26" Foreground="{DynamicResource LDAccent}"/>
+    <TextBlock FontWeight="SemiBold" FontSize="24">Recording studio</TextBlock>
+   </DockPanel>
+   <StackPanel x:Name="Config">
+    <TextBlock Text="Microphone   /   48 kHz mono PCM" Margin="0,0,0,6"/>
+    <DockPanel><Button ToolTip="Refresh the microphone list after connecting a device." DockPanel.Dock="Right" Click="Scan" Content="Refresh inputs"/>
+     <ComboBox ToolTip="Choose the microphone that supplies the recording. Different inputs can change tone, volume and background noise." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Inputs" DisplayMemberPath="FriendlyName" Padding="8" Margin="0,0,12,0" VerticalContentAlignment="Center"/></DockPanel>
+    <DockPanel Margin="0,14,0,14">
+     <Button ToolTip="Choose audio to play along with while recording." DockPanel.Dock="Left" Click="ChooseTrack" Content="Backing track"/>
+     <Button ToolTip="Remove the backing track from the recording setup." DockPanel.Dock="Left" Click="ClearTrack" Content="Clear"/>
+     <TextBlock x:Name="TrackName" Text="No backing track" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+    </DockPanel>
+    <UniformGrid Columns="4">
+     <StackPanel><TextBlock Text="Tempo (BPM)"/><TextBox ToolTip="Metronome tempo, 30–300 BPM. Higher values make the clicks faster and shorten the wait for the same count-in. The backing track keeps its speed." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Tempo" Text="120"/></StackPanel>
+     <StackPanel><TextBlock Text="Count-in beats"/><TextBox ToolTip="Count-in, 0–16 beats. Increase it for more preparation time before the take. Choose 0 to start immediately." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Lead" Text="4"/></StackPanel>
+     <StackPanel><TextBlock Text="Correction (ms)"/><TextBox ToolTip="Recording correction, −500 to +500 ms. Positive values trim a late take so it aligns earlier. Negative values move it later. Try +20 if you sound 20 ms late." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="OffsetBox" Text="0"/></StackPanel>
+     <StackPanel><TextBlock Text="Backing volume (%)"/><TextBox ToolTip="Backing volume, 0–100%. Raise it to hear more of the backing track during recording. This leaves the microphone recording level unchanged." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="LevelBox" Text="50"/></StackPanel>
+    </UniformGrid>
+    <WrapPanel Margin="0,16,0,12">
+     <CheckBox ToolTip="Play a metronome to help you keep time while recording." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="ClickBox" Content="Metronome during take"/>
+     <CheckBox ToolTip="Listen to the microphone through headphones. Use headphones to avoid speaker feedback." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="MonitorBox" Content="Hear mic in headphones"/>
+    </WrapPanel>
+    <TextBlock Text="Use headphones. Positive correction trims a late take. Set count-in to 0 for an immediate start." Foreground="{DynamicResource LDMuted}" TextWrapping="Wrap"/>
+   </StackPanel>
+   <Border Background="{DynamicResource LDPanel}" CornerRadius="12" Padding="14" Margin="0,14">
+    <StackPanel>
+     <Canvas x:Name="Scope" ClipToBounds="True" Height="98" Background="{DynamicResource LDCanvas}"/>
+     <DockPanel Margin="0,10,0,0">
+      <TextBlock x:Name="PeakLabel" DockPanel.Dock="Right" Width="126" TextAlignment="Right" Text="Input idle"/>
+      <ProgressBar x:Name="Meter" Height="10" Maximum="32768" Foreground="{DynamicResource LDAccent}" Background="{DynamicResource LDButton}" BorderThickness="0"/>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+   <WrapPanel>
+    <Button ToolTip="Choose a WAV filename and start recording after the count-in." x:Name="RecordButton" Click="StartTake" Background="{DynamicResource LDDanger}" Foreground="{DynamicResource LDOnAccent}" Content="Record WAV"/>
+    <Button ToolTip="Pause or resume the current recording without finishing the take." x:Name="PauseButton" Click="PauseTake" Content="Pause" IsEnabled="False"/>
+    <Button ToolTip="Finish the recording and save the WAV file." x:Name="StopButton" Click="EndTake" IsEnabled="False" Content="Stop and save"/>
+    <Button ToolTip="Start or stop a preview of the selected take." x:Name="ListenButton" Click="Listen" Content="Play take" IsEnabled="False"/>
+    <Button ToolTip="Open the selected recording in Remix." x:Name="SendButton" Click="SendMix" Content="Open in Remix" IsEnabled="False" Background="{DynamicResource LDPick}"/>
+   </WrapPanel>
+   <TextBlock x:Name="Notice" Margin="0,16,0,8" TextWrapping="Wrap" Foreground="{DynamicResource LDAccent}" Text="Record WAV prompts for a new filename. The microphone starts only after you choose it."/>
+   <TextBlock Text="Saved takes   /   Select a take to play or remix" Foreground="{DynamicResource LDMuted}"/>
+   <ListBox ToolTip="Choose a saved take for playback or Remix. Selecting another take leaves your files unchanged." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Takes" Height="72" Margin="0,6,0,0" Background="{DynamicResource LDPanel}" Foreground="{DynamicResource LDText}" DisplayMemberPath="Path" SelectionChanged="PickTake"/>
+  </StackPanel>
+ </ScrollViewer>
+</DockPanel></Window>

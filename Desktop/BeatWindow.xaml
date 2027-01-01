@@ -1,0 +1,82 @@
+<Window xmlns:ldui="clr-namespace:LoopDesk" x:Class="LoopDesk.BeatWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="LoopDesk  /  Beat studio" Width="1180" Height="810" MinWidth="860" MinHeight="590"
+ Background="{DynamicResource LDShell}" Foreground="{DynamicResource LDText}" WindowStartupLocation="CenterOwner" FontSize="13" PreviewKeyDown="Keys">
+ <Window.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Padding" Value="10,8"/><Setter Property="Margin" Value="0,0,5,3"/>
+  </Style>
+  <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="Padding" Value="6,5"/><Setter Property="Background" Value="{DynamicResource LDField}"/>
+   <Setter Property="Foreground" Value="{DynamicResource LDText}"/><Setter Property="CaretBrush" Value="{DynamicResource LDText}"/><Setter Property="BorderBrush" Value="{DynamicResource LDLine}"/>
+   <Setter Property="Margin" Value="6,0,12,3"/></Style>
+  <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+ </Window.Resources><DockPanel><ldui:StudioBar DockPanel.Dock="Top"/>
+ <DockPanel Margin="20">
+    <WrapPanel DockPanel.Dock="Top" Margin="0,2,0,6">
+   <TextBlock Text="Kit" VerticalAlignment="Center" Margin="0,0,6,4"/>
+   <ComboBox x:Name="KitPicker" Width="145" SelectionChanged="PickKit" ToolTip="Choose a percussion collection. Your sound stays unchanged until you apply it."/>
+   <ComboBox x:Name="VoicePicker" Width="124" Margin="6,0,6,0" ToolTip="Pick one sound for the selected pad. Click the pad after applying to hear it."/>
+   <Button x:Name="ApplyVoice" Content="Set pad" Click="ChangeKit" ToolTip="Replace only the selected pad sound. Pitch and decay reset. Your rhythm, volume and pan stay intact."/>
+   <Button x:Name="LoadDrumKit" Content="Load kit" Click="ChangeKit" ToolTip="Change all eight sounds. Your patterns remain in place. Save the beat to store the new sounds."/>
+   <Button x:Name="UndoDrumKit" Content="Undo sound" Click="UndoKit" ToolTip="Restore the pad settings and sounds from before the most recent kit or pad change."/>
+  </WrapPanel>
+  <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" x:Name="Notice" Foreground="{DynamicResource LDAccent}" TextWrapping="Wrap"
+   Text="Click cells for hits. Right-click cycles strength. Click a pad to hear it. Each step is a sixteenth note."/>
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+   <WrapPanel DockPanel.Dock="Right">
+    <Button ToolTip="Open an editable beat project." Content="Open beat" Click="LoadBeat"/><Button ToolTip="Save your patterns and pad settings for later editing." Content="Save beat" Click="SaveBeat"/>
+    <Button ToolTip="Render the beat as a WAV file." Content="Export WAV" Click="ExportWav"/><Button ToolTip="Render your beat and add it to Remix as audio." Content="Send to Remix" Background="{DynamicResource LDPick}" Click="SendBeat"/>
+   </WrapPanel>
+   <TextBlock FontSize="22" FontWeight="Bold"><Run Foreground="{DynamicResource LDAccent}">LoopDesk</Run>   /   Beats</TextBlock>
+  </DockPanel>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button ToolTip="Play, pause or resume the drum sequence. Space" Content="Play loop" Background="{DynamicResource LDAccent}" Foreground="{DynamicResource LDOnAccent}" x:Name="PlayButton" Click="Play"/>
+   <Button ToolTip="Stop the drum sequence. Esc" Content="Stop" Click="Stop"/>
+   <TextBlock Text=" BPM"/><TextBox ToolTip="Beat tempo, 40–240 BPM. Higher values bring hits closer together and shorten each bar while keeping pad pitch unchanged. Choose Apply." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="55" x:Name="BpmBox" Text="120"/>
+   <TextBlock Text="Swing"/><TextBox ToolTip="Swing, 0–75. At 0 the steps are evenly spaced. Raise it to delay every second step for a more shuffled rhythm. Try 25, then choose Apply." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="46" x:Name="SwingBox" Text="0"/>
+   <CheckBox ToolTip="Play patterns in the order you enter, such as A A B C." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="ChainBox" Content="Chain" VerticalAlignment="Center" Foreground="{DynamicResource LDText}"/>
+   <TextBox ToolTip="Pattern order. Enable Chain and enter A A B C to play A twice, then B and C. Choose Apply. Reordering letters changes the sequence, not the pad sounds." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="ChainText" Width="115" Text="A"/>
+   <TextBlock Text="Export repeats"/><TextBox ToolTip="Render repeats, 1–64. Higher values repeat the pattern or chain more times in the WAV or Remix clip. Live loop playback continues until stopped." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="46" x:Name="RepeatBox" Text="1"/>
+   <Button ToolTip="Apply timing and pattern playback order changes." Content="Apply" Click="Apply"/>
+  </WrapPanel>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+   <StackPanel Orientation="Horizontal" x:Name="Banks"/>
+   <TextBlock Text="   Steps  "/><ComboBox ToolTip="Pattern length in sixteenth notes. 16 steps fill one bar in 4/4. Choose 32 for two bars before the pattern repeats at the same tempo." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="62" x:Name="SizeBox" Margin="0,0,10,3"/>
+   <Button ToolTip="Copy the active pattern so you can paste it into another pattern slot." Content="Copy" Click="Copy"/><Button ToolTip="Replace the active pattern with the copied pattern." Content="Paste" Click="Paste"/>
+   <Button ToolTip="Remove all hits from the current pattern. Undo edit restores them." Content="Clear" Click="ClearPattern"/><Button ToolTip="Replace the current hits with a random pattern. Undo edit restores the previous hits." Content="Randomize" Click="Randomize"/>
+   <Button ToolTip="Restore the previous pattern edit. Ctrl+Z" Content="Undo edit" Click="Undo"/>
+  </WrapPanel>
+  <Border DockPanel.Dock="Bottom" CornerRadius="12" Background="{DynamicResource LDPanel}" Margin="0,12,0,0" Padding="14">
+   <StackPanel>
+    <DockPanel>
+     <WrapPanel DockPanel.Dock="Right">
+      <Button ToolTip="Load a custom percussion sample into the selected pad." Content="Load sample" Click="Import"/><Button ToolTip="Restore the selected pad to its built-in sound." Content="Reset pad" Click="ResetPad"/>
+      <Button ToolTip="Save just the selected drum sound as a WAV file." Content="Save pad WAV" Click="PadWav"/>
+     </WrapPanel>
+     <TextBlock x:Name="PadName" TextTrimming="CharacterEllipsis" FontSize="16" Foreground="{DynamicResource LDAccent}" FontWeight="SemiBold"/>
+    </DockPanel>
+    <UniformGrid Columns="4" Margin="0,9,0,0">
+     <StackPanel Margin="0,0,14,0"><TextBlock x:Name="VolumeLabel"/><Slider ToolTip="Pad volume, 0–100%. Move right for louder hits from this pad. Move left to make it sit behind the other drums. At 0 the pad is silent." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="VolumeKnob" Minimum="0" Maximum="100"/></StackPanel>
+     <StackPanel Margin="0,0,14,0"><TextBlock x:Name="PitchLabel"/><Slider ToolTip="Pad tuning, −24 to +24 semitones. +12 raises the sound one octave. For imported samples, raising pitch also shortens the hit and lowering it makes the hit longer." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="PitchKnob" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel>
+     <StackPanel Margin="0,0,14,0"><TextBlock x:Name="DecayLabel"/><Slider ToolTip="Pad decay. Lower values make hits shorter and tighter. Raise it for a longer ring. 100% keeps the original tail. Built-in drums can extend to 200%." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="DecayKnob" Minimum="10" Maximum="200"/></StackPanel>
+     <StackPanel><TextBlock x:Name="PanLabel"/><Slider ToolTip="Pad pan, −100 to +100. Drag left to hear more of this pad on the left, right for the opposite side. 0 centers the sound." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="PanKnob" Minimum="-100" Maximum="100"/></StackPanel>
+    </UniformGrid>
+   </StackPanel>
+  </Border>
+  <Border CornerRadius="12" Background="{DynamicResource LDPanel}" Padding="10">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+     <TextBlock x:Name="Indicator" DockPanel.Dock="Right" Foreground="{DynamicResource LDAccent}" FontFamily="Consolas"/>
+     <TextBlock Text="PAD     /     MUTE     /     SOLO" Foreground="{DynamicResource LDMuted}"/>
+    </DockPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <DockPanel>
+      <StackPanel x:Name="PadsPanel" Width="190" DockPanel.Dock="Left" Margin="0,24,5,0"/>
+      <ScrollViewer x:Name="Scroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+       <Grid x:Name="Matrix" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      </ScrollViewer>
+     </DockPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </DockPanel>
+</DockPanel></Window>

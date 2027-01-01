@@ -1,0 +1,32 @@
+LoopDesk 8.7 recorded percussion | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original uploads on Freesound. Converted to 48 kHz mono PCM, trimmed, faded and level matched.
+Dhol one-shots extracted from a field recording. Dholak includes two hits and six processed variants.
+Checksums identify the local inputs. They are not publisher-supplied signatures.
+130424 | Ke | mmiron | https://freesound.org/people/mmiron/sounds/130424/ | public preview | SHA256 DA064C9DA37ACEF51093AB118AC7138DA3D4EE1E04F74ECB3F17BA2A63B99193
+130421 | Na | mmiron | https://freesound.org/people/mmiron/sounds/130421/ | public preview | SHA256 9D8F77266924C08379383051AF04D2B89471466A3327CBD3C1A902A98FAFA4EF
+130429 | Te | mmiron | https://freesound.org/people/mmiron/sounds/130429/ | public preview | SHA256 E8AE90F13A48FB7049482A7E240E81767F98EAB464C579E1459A412C9A936637
+130420 | Tun | mmiron | https://freesound.org/people/mmiron/sounds/130420/ | public preview | SHA256 D380889FF50BE0E484F9FF7BE37ACFA100E89CD42D41D446956D6B4BCE34BD7B
+130427 | Re | mmiron | https://freesound.org/people/mmiron/sounds/130427/ | public preview | SHA256 40198667B49DC97FA27DB826754DFC7A8B116109111DE6623A6EAFCB8C3DE6A9
+130430 | Tas | mmiron | https://freesound.org/people/mmiron/sounds/130430/ | public preview | SHA256 98C66429A568078ACF6F72AC4538CFB0BF8FC721136F8802658460982F2B39A1
+130422 | Open Na | mmiron | https://freesound.org/people/mmiron/sounds/130422/ | public preview | SHA256 6F3A6100DF8C8F786EE092670AE8EFACE0D4D32AA677C4A619ADAADACCCADB0E
+130428 | Sharp Na | mmiron | https://freesound.org/people/mmiron/sounds/130428/ | public preview | SHA256 979F9FA7BCACDB7FD0BA165123219364D4663A07AD8E0293C1E797913B3E8E4A
+172445 | Dhol adibashi | makbulchowdhury | https://freesound.org/people/makbulchowdhury/sounds/172445/ | public preview | SHA256 9406F685E4FAF8F9B36AFD1EF8AB3F8BC8019378DA80DFBAAA7EB70607E0E30C
+536872 | Dholak bass | curesforbrokenhearts | https://freesound.org/people/curesforbrokenhearts/sounds/536872/ | public preview | SHA256 D019860F98221F29105E676783019247472D4CE67D0A38848335A45ECFD41B3C
+536871 | Dholak treble | curesforbrokenhearts | https://freesound.org/people/curesforbrokenhearts/sounds/536871/ | public preview | SHA256 396EE13252467DAE1F4A8987ABB391C3D4D02DBDC68731F36B86E356DBD83F53
+459280 | Kick | soneproject | https://freesound.org/people/soneproject/sounds/459280/ | public preview | SHA256 F86C1A3ECFEC5D83B773C1877CE76F1F6F0D94E4775081478AA42D843FA85862
+459317 | Snare | soneproject | https://freesound.org/people/soneproject/sounds/459317/ | public preview | SHA256 1073DE44581214063CCC29EACFB5B8747E2A4523D5C2A36D2122A4A8846CD25C
+459325 | Hat A | soneproject | https://freesound.org/people/soneproject/sounds/459325/ | public preview | SHA256 B76BE4D7802F57045469669224C2E63CAE06AF5AE3E966224F6ACAA5796EFD46
+459321 | Hat B | soneproject | https://freesound.org/people/soneproject/sounds/459321/ | public preview | SHA256 8DDADCB628F419664C25B8D6365181541D58F5AE33B9EDD0B651F01B80894FDA
+459191 | Snare B | soneproject | https://freesound.org/people/soneproject/sounds/459191/ | public preview | SHA256 4AB8002629583FEA70F96AF847E650D72CBD44E0891802F56FDBD0A23C94E222
+459170 | Tom A | soneproject | https://freesound.org/people/soneproject/sounds/459170/ | public preview | SHA256 96E2167BF9E4B8AC94E78F93B5E54470E61149D1C242744F6091B96FA867124C
+459224 | Tom B | soneproject | https://freesound.org/people/soneproject/sounds/459224/ | public preview | SHA256 2EED0B7A6396676F488EE273C7911A506950172673759F2225A9793AA26476A7
+459262 | Cymbal | soneproject | https://freesound.org/people/soneproject/sounds/459262/ | public preview | SHA256 DD1628D93CB8ACCC405DDE4E0F3BF4587BF3496D43A9E798913E35E5B8116C13
+Dhol hit at 49400 ms, 195 ms extracted.
+Dhol hit at 43560 ms, 90 ms extracted.
+Dhol hit at 25900 ms, 140 ms extracted.
+Dhol hit at 41605 ms, 110 ms extracted.
+Dhol hit at 37670 ms, 115 ms extracted.
+Dhol hit at 23905 ms, 100 ms extracted.
+Dhol hit at 29870 ms, 110 ms extracted.
+Dhol hit at 13990 ms, 85 ms extracted.
+Bank SHA256 E68F9139A682302BD3C12A5B1987D5B90F6498DD53A157C9405370C3560C168A

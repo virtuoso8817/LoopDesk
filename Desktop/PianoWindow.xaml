@@ -1,0 +1,116 @@
+<Window xmlns:ldui="clr-namespace:LoopDesk" x:Class="LoopDesk.PianoWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:LoopDesk"
+ Title="LoopDesk  /  Piano roll" Background="{DynamicResource LDShell}" Foreground="{DynamicResource LDText}" Width="1220" Height="790" MinWidth="880" MinHeight="590" FontSize="13"
+ WindowStartupLocation="CenterOwner" PreviewKeyDown="KeyPress" PreviewKeyUp="KeyRelease">
+ <Window.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Padding" Value="10,7"/><Setter Property="Margin" Value="0,0,5,4"/>
+  </Style>
+  <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"><Setter Property="Margin" Value="3,0,10,4"/><Setter Property="Padding" Value="6"/></Style>
+  <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="Padding" Value="6"/><Setter Property="Margin" Value="4,0,9,4"/>
+    <Setter Property="Background" Value="{DynamicResource LDField}"/><Setter Property="BorderBrush" Value="{DynamicResource LDLine}"/>
+    <Setter Property="Foreground" Value="{DynamicResource LDText}"/><Setter Property="CaretBrush" Value="{DynamicResource LDText}"/></Style>
+ </Window.Resources><DockPanel><ldui:StudioBar DockPanel.Dock="Top"/>
+ <DockPanel Margin="18">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+   <WrapPanel DockPanel.Dock="Right">
+    <Button ToolTip="Start an empty piano roll." Content="New" Click="NewRoll"/><Button ToolTip="Load an editable piano roll from disk." Content="Open" Click="OpenRoll"/><Button ToolTip="Save the piano roll for further editing. Ctrl+S" Content="Save" Click="SaveRoll"/>
+    <Button ToolTip="Bring notes from a MIDI file into the piano roll." Content="Import MIDI" Click="ImportMidi"/><Button ToolTip="Save the notes as MIDI for another music application." Content="Export MIDI" Click="ExportMidi"/>
+    <Button ToolTip="Render the notes using the current instrument to a WAV file." Content="WAV" Click="Wav"/><Button ToolTip="Render the piano roll and add it to Remix as audio." Content="Send to Remix" Click="Send" Background="{DynamicResource LDPick}"/>
+   </WrapPanel>
+   <TextBlock Foreground="{DynamicResource LDAccent}" FontSize="21" FontWeight="Bold">Piano roll</TextBlock>
+  </DockPanel>
+  <WrapPanel DockPanel.Dock="Top">
+   <Button ToolTip="Start playback using the selected instrument." Content="Play" Background="{DynamicResource LDAccent}" Foreground="{DynamicResource LDOnAccent}" Click="PlayRoll"/>
+   <Button ToolTip="Stop playback, silence active notes and return to the start." Content="Stop" Click="StopRoll"/>
+   <CheckBox ToolTip="Repeat the piano roll during playback." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="LoopToggle" Content="Loop" Foreground="{DynamicResource LDText}" Margin="4,6,14,0"/>
+   <TextBlock Text="BPM"/><TextBox ToolTip="Piano tempo, 30–300 BPM. Raise it to play the same notes faster and shorten the rendered phrase. Pitch stays unchanged." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="TempoField" Width="52" Text="120"/>
+   <TextBlock Text="Bars"/><TextBox ToolTip="Minimum roll length, 1–256 bars. More bars can add silence before a loop repeats. Lowering the value keeps bars needed by existing notes." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="BarsField" Width="46" Text="4"/>
+   <ComboBox ToolTip="Select Synth in Library to enable these built-in instruments." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Instrument" Width="155"/>
+   <Button ToolTip="Choose a local SF2 SoundFont to change instrument sounds." Content="Load SF2" Click="LoadFont"/>
+   <TextBlock Text="Program"/><TextBox ToolTip="SoundFont program, 0–127. With an SF2 loaded, choose a different preset number to change the instrument tone. Higher numbers do not mean louder sound." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="45" Text="0" x:Name="ProgramField"/>
+   <Button ToolTip="Switch back to the built-in instrument bank." Content="Built-in bank" Click="ResetBank"/>
+  </WrapPanel>
+    <!-- Phase 7 instruments -->
+  <WrapPanel DockPanel.Dock="Top" Margin="0,5,0,0">
+   <TextBlock Text="Library" Margin="0,0,4,4"/>
+   <ComboBox x:Name="LibraryBox" Width="222" ToolTip="Select a recorded SF2 preset. Choose Synth to use the original instrument list."/>
+   <Button Content="Folder" Click="ShowLibrary" ToolTip="Open your instrument folder. Copy SF2 files here and choose Rescan."/>
+   <Button Content="Rescan" Click="RescanLibrary" ToolTip="Find installed piano and guitar sounds plus any new SF2 presets."/>
+   <CheckBox x:Name="HoldPedal" Margin="6,5,13,4" Content="Sustain" Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType={x:Type Window}}}" ToolTip="Hold released notes until unchecked or the loop ends. A MIDI sustain pedal can also hold notes while playing."/>
+   <TextBlock Text="Strum" Margin="0,0,4,4"/>
+   <ComboBox x:Name="StrokeBox" Width="115" ToolTip="Spread chord attacks from low to high, high to low, or alternate directions. Single notes stay in time."/>
+   <Slider x:Name="Spread" Minimum="1" Maximum="80" Value="18" Width="106" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" Margin="0,0,6,5" ToolTip="Milliseconds between strings. Try 12 for a tight stroke or 40 for a slow sweep. Short notes limit the spread."/>
+   <TextBlock x:Name="SpreadReadout" Margin="0,0,8,4"/>
+  </WrapPanel>
+    <!-- LoopDesk orchestral shortcuts 7.1 -->
+  <WrapPanel DockPanel.Dock="Top" Margin="0,4,0,2">
+    <TextBlock Text="Orchestra" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,4"/>
+    <ComboBox x:Name="OrchestraPicker" Width="183" AutomationProperties.Name="Orchestral instrument" ToolTip="Select a GeneralUser GS preset. Switching sounds stops playback and keeps your notes."/>
+    <Button x:Name="HearPart" Click="TestOrchestra" Content="Test note" IsEnabled="False" ToolTipService.ShowOnDisabled="True" ToolTip="Select an orchestral instrument, then play one note at the current velocity. This stops playback without adding notes."/>
+    <TextBlock x:Name="OrchestraHint" Margin="6,0,0,4" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="440"/>
+  </WrapPanel>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,6,0,6">
+   <TextBlock Text="Grid"/><ComboBox ToolTip="Grid spacing for drawing and quantizing notes. Smaller divisions allow finer timing. Choose Free for precise placement. Use Quantize to move existing notes." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="80" x:Name="Snap"/>
+   <Button ToolTip="Align selected notes to the grid. With no selection, all notes are adjusted." Content="Quantize" Click="Quantize"/>
+   <TextBlock Text="Chord"/><ComboBox ToolTip="Choose Note to draw one pitch or a chord to add several pitches together. This affects newly drawn notes and leaves existing notes unchanged." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="108" x:Name="ChordBox"/>
+   <TextBlock Text="Scale"/><ComboBox ToolTip="Choose the starting pitch of the highlighted scale. This changes the visual guide only. Existing notes keep their pitch." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="60" x:Name="RootBox"/><ComboBox ToolTip="Highlight notes in a scale to guide your melody. For example, minor and major highlight different intervals. Changing this setting does not retune notes." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Width="131" x:Name="ScaleBox"/>
+   <Button ToolTip="Copy selected notes. Ctrl+C" Content="Copy" Click="CopyNotes"/><Button ToolTip="Paste copied notes at the ruler cursor. Ctrl+V" Content="Paste" Click="PasteNotes"/><Button ToolTip="Undo the last edit. Ctrl+Z" Content="Undo" Click="Undo"/><Button ToolTip="Restore the last undone edit. Ctrl+Y" Content="Redo" Click="Redo"/>
+   <Button ToolTip="Zoom out to see more bars." Content="−" Click="ZoomOut"/><Button ToolTip="Zoom in to edit short notes more precisely." Content="+" Click="ZoomIn"/>
+  </WrapPanel>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,5">
+   <TextBlock Text="Mood" Margin="0,0,4,4"/>
+   <ComboBox x:Name="MoodPicker" Width="126" SelectedIndex="0" ToolTip="Select a mood, then click Randomise chords. Free keeps the original generator.">
+    <ComboBoxItem Content="Free"/>
+    <ComboBoxItem Content="Happy" ToolTip="Major, 116 BPM. Bright rising phrases with bouncy chords."/>
+    <ComboBoxItem Content="Sad" ToolTip="Natural minor, 72 BPM. Gentle descending phrases and longer holds."/>
+    <ComboBoxItem Content="Romantic" ToolTip="Major, 84 BPM. Rolled seventh chords with flowing melody."/>
+    <ComboBoxItem Content="Cinematic" ToolTip="Natural minor, 90 BPM. Deep octaves and a gradual swell."/>
+    <ComboBoxItem Content="Dark" ToolTip="Natural minor, 76 BPM. Lower register and more silence."/>
+    <ComboBoxItem Content="Energetic" ToolTip="Major, 138 BPM. Short chords and fast accents."/>
+   </ComboBox>
+   <CheckBox x:Name="MoodDefaults" Content="Mood BPM + scale" IsChecked="True" VerticalAlignment="Center" Margin="0,0,12,4"
+             ToolTip="Only on a full unlocked roll with Both layers, apply the suggested tempo and scale. Untick to keep your own settings. Free always keeps them. Undo restores notes only."/>
+   <Button x:Name="RandomChordsButton" Content="Regenerate" Click="RandomiseChords"
+           Background="#5143B1" Foreground="White" FontWeight="SemiBold"
+           ToolTip="Create new editable chords using Scale, Bars and Velocity. Off uses major. Choose Both layers, Melody only, Chords only or Selected pitches below. Ctrl+Z undoes one idea."/>
+   <CheckBox x:Name="AddChordMelody" Content="Add melody" IsChecked="True" VerticalAlignment="Center" Margin="8,0,12,4"
+             ToolTip="In Both layers, add a new tune above the chords. Turn off for accompaniment only."/>
+   <CheckBox x:Name="HearChordIdea" Content="Auto-play" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,4"
+             ToolTip="Play the next idea immediately at your current tempo using the selected instrument."/>
+   <TextBlock x:Name="ChordSummary" Text="Choose a mood, then randomise." VerticalAlignment="Center"
+              MaxWidth="300" TextTrimming="CharacterEllipsis" Margin="0,0,0,4"/>
+  </WrapPanel>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+   <TextBlock Text="Regenerate" Margin="0,0,5,4"/>
+   <ComboBox x:Name="RegeneratePart" SelectedIndex="0" Width="150" ToolTip="Both replaces unlocked notes. Melody only and Chords only keep unmarked notes. Selected pitches changes pitch alone. Partial edits keep your tempo and scale.">
+    <ComboBoxItem Content="Both layers"/>
+    <ComboBoxItem Content="Melody only"/>
+    <ComboBoxItem Content="Chords only"/>
+    <ComboBoxItem Content="Selected pitches"/>
+   </ComboBox>
+   <TextBlock Text="Bars" Margin="2,0,3,4"/>
+   <TextBox x:Name="RegenFirst" Text="1" Width="43" ToolTip="First bar to change, counting from 1."/>
+   <TextBlock Text="to" Margin="0,0,3,4"/>
+   <TextBox x:Name="RegenLast" Text="end" Width="48" ToolTip="Last bar to change, inclusive. Type end for the final bar. Notes crossing the edges stay intact."/>
+   <Button x:Name="LockHarmony" Content="Lock / unlock chord" Click="ToggleHarmony" ToolTip="Select any chord tone and click to protect its chord from regeneration. Gold lines show locks. For older rolls, notes starting together are grouped. Mark melody notes first."/>
+   <Button Content="Unlock all" Click="ClearHarmonyLocks" ToolTip="Remove all chord locks in this piano roll. Ctrl+Z reverses this."/>
+   <Button Content="Mark melody" Click="LabelMelody" ToolTip="Shift-drag a box around older or imported melody notes, then click here. Melody only replaces these notes."/>
+   <Button Content="Mark chord" Click="LabelHarmony" ToolTip="Assign selected notes to the chord layer for Chords only. Unlock protected notes first."/>
+  </WrapPanel>
+  <TextBlock DockPanel.Dock="Bottom" Margin="0,9,0,0" Foreground="{DynamicResource LDAccent}" x:Name="StatusLine" TextWrapping="Wrap"/>
+  <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+   <TextBlock x:Name="VelocityText" Width="90"/><Slider ToolTip="Note strength, 1–127. Higher values usually sound louder and more accented. This sets the strength for new notes. Select existing notes and click Set velocity to update them." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Velocity" Minimum="1" Maximum="127" Value="96" Width="103" VerticalAlignment="Center" Margin="0,0,7,0"/>
+   <Button ToolTip="Apply the velocity slider value to selected notes to change their strength." Content="Set velocity" Click="ChangeVelocity"/>
+   <TextBlock Text="Octave"/><ComboBox ToolTip="Computer keyboard octave. Raise it by one to play 12 semitones higher with the same keys. Existing notes keep their pitches." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Octaves" Width="55"/>
+   <TextBlock Text="MIDI in"/><ComboBox ToolTip="Choose an external MIDI keyboard to trigger the current instrument. Enable Step input to enter notes from the keyboard." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="Inputs" Width="154"/>
+   <Button ToolTip="Refresh the list of connected MIDI keyboards." Content="Refresh" Click="Scan"/>
+   <CheckBox ToolTip="Enter notes from your keyboard one step at a time." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" x:Name="StepIn" Foreground="{DynamicResource LDText}" Content="Step input" Margin="8,6,5,0"/>
+   <Button ToolTip="Silence stuck notes immediately and reset the playhead." Content="Panic" Click="StopRoll"/>
+  </WrapPanel>
+  <TextBlock DockPanel.Dock="Bottom" Foreground="{DynamicResource LDMuted}" Margin="0,8,0,0" TextWrapping="Wrap" Text="Draw on grid   ·   Drag right edge to resize   ·   Shift-drag to select   ·   Right-click to erase   ·   Ruler sets paste position   ·   A W S E D F T G Y H U J K"/>
+  <ScrollBar ToolTip="Scroll left or right through the piano roll. Notes keep their timing." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" DockPanel.Dock="Bottom" x:Name="Horizontal" Orientation="Horizontal" Minimum="0" SmallChange="120"/>
+  <ScrollBar ToolTip="Scroll up to see higher pitches or down to see lower pitches. Scrolling leaves the notes unchanged." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" DockPanel.Dock="Right" x:Name="Vertical" Orientation="Vertical" Minimum="0" Maximum="127" Value="48" SmallChange="1" LargeChange="12"/>
+  <local:RollView x:Name="Roll" ClipToBounds="True" Focusable="True"/>
+ </DockPanel>
+</DockPanel></Window>

@@ -1,0 +1,239 @@
+<Window x:Class="LoopDesk.TransitionStudio" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="LoopDesk   /   Transition Studio 9.6" Width="980" Height="880" MinWidth="730" MinHeight="490" WindowStartupLocation="CenterOwner" Background="#0D1220" Foreground="#F1F4FF" FontFamily="Segoe UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#DDE6FA"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="13,9"/><Setter Property="Margin" Value="0,3,7,3"/>
+   <Setter Property="Background" Value="#293551"/><Setter Property="Foreground" Value="#FFFFFF"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".8"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".4"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Margin="22,15">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button DockPanel.Dock="Right" Content="How to mix   ?" Click="Guide" VerticalAlignment="Center" ToolTip="Open eleven hands-on lessons with examples from your songs."/>
+   <Viewbox Width="74" Height="74" Margin="0,0,15,0" DockPanel.Dock="Left">
+    <Grid x:Name="DiscHost">
+     <Grid x:Name="Disc" Width="80" Height="80" RenderTransformOrigin=".5,.5">
+      <Grid.RenderTransform><RotateTransform x:Name="Spin"/></Grid.RenderTransform>
+      <Ellipse Fill="#090B15" Stroke="#617498" StrokeThickness="2"/>
+      <Ellipse Margin="7" Stroke="#384259"/><Ellipse Margin="13" Stroke="#384259"/>
+      <Ellipse Margin="21" Fill="#81EDD7"/><Ellipse Margin="35" Fill="#122036"/>
+      <Ellipse Width="6" Height="6" Fill="#D5CCFF" VerticalAlignment="Top" Margin="0,10,0,0"/>
+     </Grid>
+    </Grid>
+   </Viewbox>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock FontSize="25" FontWeight="SemiBold" Text="Transition Studio"/>
+    <TextBlock Text="REMIX    /    TWO-CLIP EDITOR" Foreground="#87EDDA" FontSize="12"/>
+   </StackPanel>
+  </DockPanel>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+   <Button DockPanel.Dock="Right" Content="Close" Click="ExitStudio" ToolTip="Cancel a render or return to Remix without joining."/>
+   <Button x:Name="KeepButton" DockPanel.Dock="Right" Background="#87EDDA" Foreground="#071B25" Content="Keep joined clip" Click="Keep" IsEnabled="False" ToolTip="Replace both rows with one WAV. Undo in Remix restores the two rows."/>
+   <TextBlock x:Name="Status9" Text="Preparing audio and checking keys and tempo…" Margin="0,0,8,0"/>
+  </DockPanel>
+  <DockPanel x:Name="Editor9" IsEnabled="False">
+   <DockPanel DockPanel.Dock="Top">
+    <WrapPanel DockPanel.Dock="Bottom">
+       <Button Content="▶  My mix" Click="PlayWet" Background="#6952CA" ToolTip="Listen to the current settings with up to three seconds of context on each side."/>
+       <Button Content="Original cut" Click="PlayRaw" ToolTip="Hear A end and B begin with no overlap. Other clip edits remain."/>
+       <Button Content="Stop" Click="Halt" ToolTip="Stop playback and rewind the audition."/>
+       <CheckBox x:Name="Loop9" Content="Loop" Foreground="White" VerticalAlignment="Center" Margin="9,0,18,0" IsChecked="True" ToolTip="Repeat this preview until stopped."/>
+       <TextBlock x:Name="Clock9" FontFamily="Consolas"/>
+      </WrapPanel>
+   </DockPanel>
+   <TabControl x:Name="Sections95" Background="#101627" BorderThickness="0" Padding="0" SelectedIndex="0">
+    <TabControl.Resources>
+     <Style TargetType="TabItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+         <Border Background="#273450" Margin="0,0,4,5" x:Name="Top95" CornerRadius="6" Padding="13,8">
+          <TextBlock x:Name="Caption95" Foreground="#EDF3FF" FontWeight="SemiBold" Text="{TemplateBinding Header}"/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Top95" Property="Background" Value="#484578"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Top95" Property="Background" Value="#87EDDA"/><Setter TargetName="Caption95" Property="Foreground" Value="#0C1D29"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </TabControl.Resources>
+<TabItem Header="Suggestions" Padding="13,7" Foreground="#111827" Background="#DAE5F5"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="6,9,9,9">
+    <Border Background="#152D36" Padding="14,10" CornerRadius="10" Margin="0,0,0,9">
+     <StackPanel>
+      <WrapPanel>
+       <TextBlock Text="MIX ASSIST    " FontWeight="Bold" Foreground="#87EDDA"/>
+       <ComboBox x:Name="Goal94" Width="146" Margin="0,4,9,4" Padding="5" ToolTip="Rank the same pair for a balanced, gentle, rising or contrasting transition."/>
+       <ComboBox x:Name="Picks94" Width="266" Margin="0,4,9,4" Padding="5" ToolTip="Choose one of three suggestions. Settings stay intact until you select Use suggestion."/>
+       <Button Content="Refresh" Click="Refresh94" ToolTip="Recalculate with your latest BPM and key corrections."/>
+       <Button Content="Lessons" Click="Guide" ToolTip="Practice mixing with examples made from this pair."/>
+      </WrapPanel>
+      <TextBlock x:Name="Summary94" Margin="0,4" FontWeight="SemiBold" ToolTip="Energy estimates up to 12 seconds on either side using RMS level, changes in volume and bass. The score is relative, from 0 to 100."/>
+      <TextBlock x:Name="AdviceText94" Foreground="#BCD6E2" FontSize="13"/>
+      <TextBlock x:Name="Why94" Foreground="#97F3D9" Margin="0,5"/>
+      <WrapPanel>
+       <Button Content="▶  Preview idea" Background="#6355B9" Click="Try94" ToolTip="Listen with suggested settings. No clip, key or tempo edits are applied."/>
+       <Button Content="Use suggestion" Click="Apply94" Background="#87EDDA" Foreground="#0D2029" ToolTip="Load the suggested preset, duration, intensity and FX BPM while retaining your automation. Undo reverses this edit."/>
+       <Button Content="Undo" Click="UndoClick" ToolTip="Undo the last transition settings change."/>
+      </WrapPanel>
+      <TextBlock x:Name="CurveNote94" Foreground="#BED1DA" FontSize="12"/>
+     </StackPanel>
+    </Border>
+</StackPanel></ScrollViewer></TabItem>
+<TabItem Header="Timing &amp; key" Padding="13,7" Foreground="#111827" Background="#DAE5F5"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="6,9,9,9">
+    <Border Background="#1A2539" Padding="12,8" CornerRadius="9" Margin="0,0,0,9">
+     <StackPanel>
+      <WrapPanel>
+       <TextBlock Text="BEAT MATCH    " FontWeight="Bold" Foreground="#87EDDA"/>
+       <TextBlock Text="A  "/>
+       <TextBox x:Name="BpmA91" Margin="0,4,9,4" Width="74" Padding="5" Background="#101829" Foreground="White" CaretBrush="White" ToolTip="Outgoing tempo in beats per minute. This sets the target. Correct a half or double estimate here."/>
+       <TextBlock Text="B  "/>
+       <TextBox x:Name="BpmB91" Margin="0,4,12,4" Width="74" Padding="5" Background="#101829" Foreground="White" CaretBrush="White" ToolTip="Tempo of B before matching. Enter the tempo you hear, including any edits made in Remix."/>
+       <Button x:Name="Match91" Content="Match B to A" Click="Sync91" Background="#6553B9" ToolTip="Stretch the entire incoming clip without changing its intended pitch. Align its beats with A."/>
+       <Button Content="Detected BPM" Click="Detect91" ToolTip="Restore the measured BPM fields. Press Match to apply them."/>
+       <Button x:Name="Revert91" Content="Unmatch" Click="Restore91" IsEnabled="False" ToolTip="Restore the original tempo, overlap and effect BPM. Keep the studio pitch change."/>
+      </WrapPanel>
+      <TextBlock x:Name="Analysis91" FontSize="13" Margin="0,3" Foreground="#BFCBE2"/>
+      <WrapPanel>
+       <Button Content="B earlier" Padding="9,4" Click="Earlier91" ToolTip="Start the incoming clip 10 milliseconds earlier by extending the overlap."/>
+       <Button Content="B later" Padding="9,4" Click="Later91" ToolTip="Start the incoming clip 10 milliseconds later by shortening the overlap."/>
+       <Button Content="Snap beats" Padding="9,4" Click="Snap91" ToolTip="Move the overlap to the closest aligned pair of beats after matching."/>
+       <TextBlock x:Name="State91" FontSize="13" Foreground="#87EDDA"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+    <Border Background="#20213D" Padding="12,8" CornerRadius="9" Margin="0,0,0,9">
+     <StackPanel>
+      <WrapPanel>
+       <TextBlock Text="HARMONIC MIX   " Foreground="#CCBDFF" FontWeight="Bold"/>
+       <TextBlock Text="A  "/>
+       <ComboBox x:Name="KeyA93" Width="145" Margin="0,4,10,4" Padding="5" ToolTip="Key at the end of A. Correct the estimate here. A stays at its current pitch."/>
+       <TextBlock Text="B  "/>
+       <ComboBox x:Name="KeyB93" Width="145" Margin="0,4,10,4" Padding="5" ToolTip="Key at the start of B before this studio's pitch shift. Correct this if you know the song's key."/>
+       <Button Content="Detected keys" Click="ResetKeys93" ToolTip="Restore the automatic key labels without changing the audio."/>
+      </WrapPanel>
+      <TextBlock x:Name="Found93" FontSize="13" Foreground="#BFCBE2"/>
+      <WrapPanel>
+       <Button x:Name="Auto93" Content="Match key" Click="Match93" Background="#6751BB" ToolTip="Preview the smallest compatible shift of B within three semitones. Keeps compatible songs unchanged."/>
+       <ComboBox x:Name="Steps93" Width="112" Margin="0,4,8,4" Padding="5" ToolTip="Choose an absolute shift in semitones relative to the edited B clip. Use Apply pitch to hear it."/>
+       <Button Content="Apply pitch" Click="Apply93" ToolTip="Render all of B at this pitch and preview the transition. Its current tempo is preserved."/>
+       <Button x:Name="UndoKey93" Content="Reset pitch" Click="Undo93" ToolTip="Restore the original Remix pitch while keeping the current tempo match."/>
+       <TextBlock x:Name="Current93" Foreground="#87EDDA"/>
+      </WrapPanel>
+      <TextBlock x:Name="Advice93" FontSize="13" Foreground="#E3D9FF"/>
+     </StackPanel>
+    </Border>
+</StackPanel></ScrollViewer></TabItem>
+<TabItem Header="Transition" Padding="13,7" Foreground="#111827" Background="#DAE5F5"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="6,9,9,9">
+    <Border Background="#181F33" CornerRadius="12" Padding="16">
+     <StackPanel>
+      <TextBlock x:Name="NameA" Foreground="#87EDDA" FontWeight="SemiBold"/>
+      <Grid Height="166" Margin="0,6">
+       <Canvas x:Name="Wave9" Background="#0B1120" ClipToBounds="True" ToolTip="Drag either gold edge to resize the overlap. Click the waves to seek."/>
+       <Canvas IsHitTestVisible="False"><Border x:Name="Head9" Background="White" Width="2" Height="166"/></Canvas>
+      </Grid>
+      <TextBlock x:Name="NameB" Foreground="#BCA9FF" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+      <TextBlock x:Name="Range9" Margin="0,5" FontSize="13"/>
+     </StackPanel>
+    </Border>
+    <WrapPanel Margin="0,10,0,5">
+     <ComboBox x:Name="Preset9" Width="178" Margin="0,3,10,3" Padding="7" Background="White" Foreground="#111724" ToolTip="Select a transition. Changes are audible while Processed plays.">
+      <ComboBox.ItemTemplate><DataTemplate><TextBlock Foreground="#111724" Background="#F5F8FF" Padding="5,2" Text="{Binding}"/></DataTemplate></ComboBox.ItemTemplate>
+     </ComboBox>
+     <Button Content="Undo" x:Name="Undo9" Click="UndoClick" ToolTip="Undo the last transition setting change."/>
+     <Button Content="Redo" x:Name="Redo9" Click="RedoClick" ToolTip="Reapply the next transition setting."/>
+     <Button Content="Save preset" Click="Store" ToolTip="Save all curves, bypass, effect, duration, intensity and FX BPM. No audio is included."/>
+     <Button Content="Load preset" Click="Recall" ToolTip="Open an .ldtransition preset and fit it to this pair."/>
+    </WrapPanel>
+    <Border Background="#1C2440" Padding="14,10" CornerRadius="9">
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Content="Hear example" Click="Example" ToolTip="Audition this effect at full strength on your songs. Your settings stay unchanged."/>
+      <TextBlock x:Name="Hint9" Margin="0,0,10,0"/>
+     </DockPanel>
+    </Border>
+    <Grid Margin="0,9,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="165"/><ColumnDefinition/><ColumnDefinition Width="138"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="39"/><RowDefinition Height="39"/></Grid.RowDefinitions>
+     <TextBlock x:Name="Length9"/>
+     <Slider Grid.Column="1" x:Name="Duration9" Minimum=".25" Maximum="24" SmallChange=".01" VerticalAlignment="Center" ToolTip="More seconds bring B in earlier and shorten the final mix."/>
+     <Button Grid.Column="2" Content="4 beats" Click="Four" ToolTip="Set overlap to four beats using manual BPM."/>
+     <TextBlock Grid.Row="1" x:Name="Strength9"/>
+     <Slider Grid.Row="1" Grid.Column="1" x:Name="Intensity9" Maximum="100" VerticalAlignment="Center" ToolTip="0% gives a linear fade. 100% gives the full preset. Protection stays active."/>
+     <Button Grid.Row="1" Grid.Column="2" Content="8 beats" Click="Eight" ToolTip="Set overlap to eight beats, limited by available audio."/>
+     <TextBlock Grid.Row="2" x:Name="Tempo9"/>
+     <Slider Grid.Row="2" Grid.Column="1" x:Name="Beat9" Minimum="40" Maximum="220" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ToolTip="Higher BPM makes echo, stutters and fills faster. The songs keep their original tempos."/>
+     <Button Grid.Row="2" Grid.Column="2" Content="Reset" Click="Reset9" ToolTip="Reset effects and curves. Use Unmatch separately to restore the original tempo."/>
+    </Grid>
+    <TextBlock Foreground="#AEBBD7" Margin="0,7" Text="Drag a gold edge to change the overlap. Keeping replaces A’s fade-out and B’s fade-in and moves B to meet A. Other rows stay in place. Save the Remix project to retain the joined audio."/>
+</StackPanel></ScrollViewer></TabItem>
+<TabItem Header="Automation" Padding="13,7" Foreground="#111827" Background="#DAE5F5"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="6,9,9,9">
+    <Border Background="#192339" Padding="13,9" Margin="0,4,0,10" CornerRadius="10">
+     <StackPanel>
+      <WrapPanel>
+       <TextBlock Text="AUTOMATION   " FontWeight="Bold" Foreground="#87EDDA"/>
+       <ComboBox x:Name="Lane92" Width="177" Margin="0,3,8,3" Padding="6" ToolTip="Select the parameter to automate across the overlap. A dot indicates an edited lane."/>
+       <ComboBox x:Name="Shape92" Width="108" Margin="0,3,8,3" Padding="6" ToolTip="Linear moves steadily. Smooth eases in and out. Ease in accelerates toward the next point."/>
+       <Button x:Name="Bypass92" Content="Bypass" Click="BypassClick92" ToolTip="Compare with automation switched off. Bypass also affects the joined WAV."/>
+       <Button Content="Clear lane" Click="Clear92" ToolTip="Remove the selected curve and restore this parameter's default."/>
+       <Button Content="Clear all" Click="ClearAll92" ToolTip="Reset all automation lanes. Use Undo to bring them back."/>
+      </WrapPanel>
+      <TextBlock x:Name="Info92" Foreground="#BECBE6" FontSize="13" Margin="0,4"/>
+      <Grid Height="152" Margin="0,3">
+       <Canvas x:Name="Graph92" ClipToBounds="True" Cursor="Cross" Background="#0C1424" ToolTip="Click to add a point. Drag to edit. Right-click an interior point to remove it."/>
+       <Canvas IsHitTestVisible="False"><Border x:Name="Needle92" Background="#FFFFFF" Width="2" Height="152" Visibility="Collapsed"/></Canvas>
+      </Grid>
+      <WrapPanel>
+       <CheckBox x:Name="Snap92" Content="Snap to ⅛" VerticalAlignment="Center" Foreground="White" Margin="0,0,12,0" ToolTip="Snap new or dragged points to eighths of the overlap."/>
+       <Button Content="Dip" Click="Dip92" ToolTip="Replace this curve with a fall and recovery."/>
+       <Button Content="Rise" Click="Rise92" ToolTip="Sweep the selected control upward."/>
+       <Button Content="Peak" Click="Peak92" ToolTip="Raise this control in the middle, then bring it down."/>
+       <TextBlock FontFamily="Consolas" x:Name="Read92" Margin="6,0" Foreground="#8CF3DE"/>
+      </WrapPanel>
+      <TextBlock x:Name="Foot92" FontSize="12" Foreground="#BAC6DD" Text="Click to add a point. Drag to edit. Right-click an interior point to delete. Play Processed to listen."/>
+     </StackPanel>
+    </Border>
+     <Button Content="Undo"  Click="UndoClick" ToolTip="Undo the last transition setting change."/>
+     <Button Content="Redo"  Click="RedoClick" ToolTip="Reapply the next transition setting."/>
+</StackPanel></ScrollViewer></TabItem>
+<TabItem Header="Lessons" Padding="13,7" Foreground="#111827" Background="#DAE5F5"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="6,9,9,9">
+    <Border x:Name="School94"  Background="#222240" Padding="14,10" CornerRadius="10" Margin="0,0,0,9">
+     <StackPanel>
+      <WrapPanel>
+       <TextBlock Text="MIXING LAB    " FontWeight="Bold" Foreground="#D4C9FF"/>
+       <ComboBox x:Name="Topic94" Width="274" Margin="0,4,9,4" Padding="5" ToolTip="Jump to a lesson. Every example uses the two clips you loaded."/>
+       <Button Content="Back" Click="Back94" ToolTip="Go to the previous technique."/>
+       <Button Content="Next" Click="Next94" ToolTip="Move to the next technique."/>
+       <Button Content="Return" Click="Hide94" ToolTip="Close the lesson panel and return to the editor."/>
+      </WrapPanel>
+      <TextBlock x:Name="Reason94" FontWeight="SemiBold" Margin="0,8,0,4"/>
+      <TextBlock x:Name="Practice94" LineHeight="21"/>
+      <TextBlock x:Name="Recipe94" Foreground="#97F3D9" Margin="0,8,0,3"/>
+      <WrapPanel>
+       <Button Content="▶  Hear example" Click="Listen94" Background="#6952CA" ToolTip="Preview this lesson using your clips. The example uses its own curves."/>
+       <Button Content="Load example" Click="Load94" ToolTip="Replace settings and curves with the example. Undo restores the previous version."/>
+       <Button Content="Undo" Click="UndoClick" ToolTip="Reverse the last settings edit."/>
+      </WrapPanel>
+      <TextBlock x:Name="ListenFor94" Foreground="#FFDE9D" Margin="0,6,0,2"/>
+      <TextBlock x:Name="Repair94" Foreground="#D4D8EF"/>
+      <Expander Header="Studio reference and saving" Foreground="#DEE6FF" Margin="0,10,0,0">
+       <TextBlock x:Name="Manual94" LineHeight="21" Margin="4,9"/>
+      </Expander>
+     </StackPanel>
+    </Border>
+</StackPanel></ScrollViewer></TabItem>
+   </TabControl>
+  </DockPanel>
+ </DockPanel>
+</Window>

@@ -1,0 +1,24 @@
+<Window xmlns:ldui="clr-namespace:LoopDesk" x:Class="LoopDesk.RackWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="LoopDesk  /  Effects" Width="670" Height="735" MinWidth="500" MinHeight="450" Background="{DynamicResource LDShell}" Foreground="{DynamicResource LDText}" FontSize="14" WindowStartupLocation="CenterOwner"><DockPanel><ldui:StudioBar DockPanel.Dock="Top"/>
+ <DockPanel Margin="22">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Text="Clip effects" FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource LDAccent}"/>
+   <TextBlock x:Name="TrackLabel" Foreground="{DynamicResource LDMuted}" Margin="0,5,0,14" TextTrimming="CharacterEllipsis"/>
+   <WrapPanel>
+    <Button ToolTip="Load a starting preset for vocal recordings." Content="Voice" Click="Voice"/><Button ToolTip="Load a preset that adds space and ambience." Content="Space" Click="SpacePreset"/>
+    <Button ToolTip="Load a preset for a stronger, punchier sound." Content="Punch" Click="Punch"/><Button ToolTip="Reset the effects controls to their defaults." Content="Reset" Click="ResetAll"/>
+    <CheckBox ToolTip="Skip the effects while keeping the rack settings for comparison." ToolTipService.InitialShowDelay="400" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="16000" ToolTipService.ShowOnDisabled="True" Content="Bypass rack" x:Name="Off" Margin="4,0,0,0" Foreground="{DynamicResource LDText}" VerticalAlignment="Center"/>
+   </WrapPanel>
+  </StackPanel>
+  <StackPanel DockPanel.Dock="Bottom">
+   <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource LDMuted}" Margin="0,8,0,12" Text="Apply, then play the mix to hear the result. Room and echo tails stop at the clip edge."/>
+   <WrapPanel HorizontalAlignment="Right">
+    <Button ToolTip="Close the effects window without applying these changes." Content="Cancel" IsCancel="True"/>
+    <Button ToolTip="Apply the current effects settings to this clip." Content="Apply to clip" IsDefault="True" Click="Accept" Background="{DynamicResource LDAccent}" Foreground="{DynamicResource LDOnAccent}"/>
+   </WrapPanel>
+  </StackPanel>
+  <Border CornerRadius="10" Background="{DynamicResource LDPanel}" Margin="0,14,0,0" Padding="12">
+   <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ControlsPanel"/></ScrollViewer>
+  </Border>
+ </DockPanel>
+</DockPanel></Window>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>LoopDesk</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Audio/Audio.csproj" />
+  </ItemGroup>
+  <PropertyGroup><ApplicationIcon>Brand\LoopDesk.ico</ApplicationIcon></PropertyGroup>
+  <ItemGroup><Resource Include="Brand\LoopDesk-Logo.png" /></ItemGroup>
+  <ItemGroup><Resource Include="Brand\LoopDesk.ico" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Brand\LoopDesk-Chime.wav" LogicalName="LoopDesk.Chime.wav" /></ItemGroup></Project>
