@@ -12,6 +12,20 @@ LoopDesk is a Windows x64 music workstation. Use the waveform editor for quick t
 
 [Build from source and release checklist](docs/DEVELOPMENT.md)
 
+<!-- loopdesk-tour:start -->
+## See LoopDesk in action
+
+[Watch the 30-second walkthrough (MP4)](media/LoopDesk-Tour.mp4) · [Follow the first session guide](docs/LEARN.md)
+
+These screenshots show an earlier Windows interface. The current workspace layout may differ.
+
+| Waveform editor | Remix studio |
+| --- | --- |
+| [![Waveform, loop and selection controls](media/LoopDesk-Editor.webp)](media/LoopDesk-Editor.webp) | [![Clip timing, tempo, pitch and fade controls](media/LoopDesk-Remix.webp)](media/LoopDesk-Remix.webp) |
+
+**Video transcript** — The startup chime plays as the logo appears. Open a WAV or MP3. Drag across the waveform to select a phrase, then enable looping and play. In Remix, add tracks and select a clip. Try a three-second fade in and five-second fade out. Apply the settings, preview the mix and export WAV or MP3.
+<!-- loopdesk-tour:end -->
+
 ## Start here
 
 Open **Windows downloads** and expand **Assets** for the release you want. Choose the file ending in `.msi`. If no MSI is listed, the installer has not been published there yet. GitHub's source archives do not install LoopDesk.
